@@ -1,8 +1,9 @@
 "use client";
 
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
-const Fullmovie = () => {
+const FullmovieContent = () => {
   const searchParams = useSearchParams();
   const movieId = searchParams.get("id");
 
@@ -26,5 +27,11 @@ const Fullmovie = () => {
     </div>
   );
 };
+
+const Fullmovie = () => (
+  <Suspense fallback={null}>
+    <FullmovieContent />
+  </Suspense>
+);
 
 export default Fullmovie;

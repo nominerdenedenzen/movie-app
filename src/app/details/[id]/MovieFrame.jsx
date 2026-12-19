@@ -21,14 +21,12 @@ export const MovieFrame = ({
     const fetchTrailerKey = async () => {
       if (!movieId) return;
       try {
-        const endpoint = `https://api.themoviedb.org/3/movie/${movieId}/videos?language=en-US`;
+        const endpoint = `/api/tmdb/movie/${movieId}/videos?language=en-US`;
 
         const response = await fetch(endpoint, {
           method: "GET",
           headers: {
             accept: "application/json",
-            Authorization:
-              "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJmYTkyMTk2OTJlMmI4M2U0NjViZWUzODhmY2RlZWRkOCIsIm5iZiI6MTc2MzQyOTQ5Ni4zOTEsInN1YiI6IjY5MWJjYzc4YmQ0ZjI0N2UxYTE3NjBiNiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.z6ZK-29-4pUnr48N5xmQ13lNyqFSFKnys3tWUKasT84",
           },
         });
 
